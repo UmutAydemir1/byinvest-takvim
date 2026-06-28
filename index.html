@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BY Invest · Takvim Modülü</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --font:'Inter',system-ui,-apple-system,sans-serif;
+  --primary:#0073EA;--primary-hover:#005FBF;--primary-light:#D6EBFF;--primary-bg:#F0F7FF;
+  --bg:#F6F7FB;--surface:#FFFFFF;--surface-hover:#F5F6F8;
+  --border:#E0E3EB;--border-light:#ECEDF5;
+  --text:#1F2532;--text-sec:#5E6580;--text-muted:#B0B5C6;
+  --green:#00C875;--green-lt:#E2F8EE;
+  --yellow:#FDAB3D;--yellow-lt:#FFF5E5;
+  --red:#E2445C;--red-lt:#FFE6EA;
+  --blue:#579BFC;--blue-lt:#EAF0FF;
+  --purple:#A25DDC;--purple-lt:#F1E6FF;
+  --teal:#66CCFF;--teal-lt:#E6F7FF;
+  --orange:#FF642E;--orange-lt:#FFF0EB;
+  --pink:#FF158A;--pink-lt:#FFE6F3;
+  --indigo:#401694;
+  --r:8px;--rs:4px;
+  --shadow:0 2px 8px rgba(0,0,0,.06);
+}
+html,body{height:100%;overflow:hidden;}
+body{background:var(--bg);font-family:var(--font);color:var(--text);font-size:14px;}
+
+/* ══════ LAYOUT ══════ */
+.app{display:flex;height:100%;}
+
+/* ── SIDEBAR ── */
+.sidebar{width:220px;background:#1B2038;display:flex;flex-direction:column;flex-shrink:0;color:#C0C5D8;overflow-y:auto;}
+.sb-logo{padding:18px 16px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.08);}
+.sb-logo-icon{width:34px;height:34px;background:var(--primary);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;}
+.sb-logo-text{font-size:15px;font-weight:700;color:#fff;}
+.sb-logo-text span{font-weight:400;font-size:11px;display:block;color:#7C82A0;margin-top:1px;}
+.sb-section{padding:16px 12px 8px;}
+.sb-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#5E6580;margin-bottom:8px;padding:0 8px;}
+.sb-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:var(--r);cursor:pointer;transition:all .15s;font-size:13px;font-weight:500;margin-bottom:2px;position:relative;}
+.sb-item:hover{background:rgba(255,255,255,.07);color:#fff;}
+.sb-item.active{background:rgba(0,115,234,.25);color:#fff;}
+.sb-item i{font-size:18px;opacity:.7;}
+.sb-item.active i{opacity:1;color:var(--primary);}
+.sb-item .badge{position:absolute;right:12px;background:var(--red);color:#fff;font-size:9px;font-weight:700;padding:1px 5px;border-radius:8px;}
+.sb-divider{height:1px;background:rgba(255,255,255,.06);margin:8px 12px;}
+.role-switcher{margin:0 12px;background:rgba(255,255,255,.06);border-radius:var(--r);display:flex;overflow:hidden;border:1px solid rgba(255,255,255,.08);}
+.role-btn{flex:1;padding:8px 0;text-align:center;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;color:#7C82A0;border:none;background:none;font-family:var(--font);}
+.role-btn:hover{color:#C0C5D8;}
+.role-btn.active{background:var(--primary);color:#fff;}
+.broker-list{padding:4px 12px;}
+.broker-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:var(--rs);cursor:pointer;transition:background .15s;font-size:12px;margin-bottom:2px;}
+.broker-item:hover{background:rgba(255,255,255,.07);}
+.broker-item.checked{color:#fff;}
+.broker-item .b-avatar{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;flex-shrink:0;}
+.broker-item .b-check{width:14px;height:14px;border-radius:3px;border:1.5px solid #5E6580;margin-left:auto;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s;}
+.broker-item.checked .b-check{background:var(--primary);border-color:var(--primary);}
+.sb-spacer{flex:1;}
+.sb-user{padding:12px 16px;border-top:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:10px;}
+.sb-user-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--purple));display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;}
+.sb-user-info{font-size:12px;color:#C0C5D8;font-weight:500;}
+.sb-user-info span{font-size:10px;color:#5E6580;display:block;margin-top:1px;}
+
+/* ── MAIN ── */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.header{background:var(--surface);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.header-left{display:flex;align-items:center;gap:12px;}
+.header-title{font-size:16px;font-weight:700;}
+.header-subtitle{font-size:12px;color:var(--text-sec);}
+.view-toggle{display:flex;background:var(--bg);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;}
+.v-btn{padding:6px 14px;font-size:12px;font-weight:600;color:var(--text-sec);cursor:pointer;border:none;background:none;font-family:var(--font);display:flex;align-items:center;gap:5px;transition:all .15s;}
+.v-btn:hover{background:var(--surface-hover);}
+.v-btn.active{background:var(--surface);color:var(--primary);box-shadow:var(--shadow);}
+.v-btn i{font-size:15px;}
+.header-right{display:flex;align-items:center;gap:8px;}
+.h-btn{display:flex;align-items:center;gap:5px;padding:7px 14px;border-radius:var(--r);border:1px solid var(--border);background:var(--surface);font-size:12px;font-weight:600;color:var(--text-sec);cursor:pointer;font-family:var(--font);transition:all .15s;}
+.h-btn:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-bg);}
+.h-btn i{font-size:15px;}
+.h-btn.primary{background:var(--primary);color:#fff;border-color:var(--primary);}
+.h-btn.primary:hover{background:var(--primary-hover);}
+.content-area{flex:1;display:flex;overflow:hidden;}
+
+/* ══════ CLIENT TIMELINE BAR ══════ */
+.client-timeline-bar{display:none;background:var(--surface);border-bottom:1px solid var(--border);padding:12px 20px;animation:slideDown .2s ease;}
+@keyframes slideDown{from{transform:translateY(-10px);opacity:0}to{transform:none;opacity:1}}
+.ct-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.ct-client{display:flex;align-items:center;gap:8px;}
+.ct-avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--blue));display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:700;}
+.ct-name{font-size:14px;font-weight:700;}
+.ct-close{width:26px;height:26px;border-radius:6px;border:none;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:16px;}
+.ct-close:hover{background:var(--surface-hover);color:var(--text);}
+.ct-steps{display:flex;align-items:center;gap:0;overflow-x:auto;padding-bottom:4px;}
+.ct-step{display:flex;flex-direction:column;align-items:center;min-width:100px;position:relative;}
+.ct-step-dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:12px;z-index:1;transition:all .2s;}
+.ct-step.done .ct-step-dot{background:var(--green);border-color:var(--green);color:#fff;}
+.ct-step.current .ct-step-dot{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 0 0 4px rgba(0,115,234,.15);}
+.ct-step.future .ct-step-dot{background:var(--bg);border-color:var(--border);color:var(--text-muted);}
+.ct-step-label{font-size:10px;font-weight:600;color:var(--text-sec);margin-top:5px;text-align:center;}
+.ct-step-date{font-size:9px;color:var(--text-muted);margin-top:1px;}
+.ct-step.done .ct-step-label{color:var(--green);}
+.ct-step.current .ct-step-label{color:var(--primary);}
+.ct-line{width:40px;height:2px;background:var(--border);margin-bottom:18px;}
+.ct-line.done{background:var(--green);}
+
+/* ══════ CALENDAR ══════ */
+.calendar-panel{flex:1;overflow:auto;padding:16px 20px 20px;}
+.cal-header{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.cal-nav{display:flex;align-items:center;gap:8px;}
+.cal-arrow{width:30px;height:30px;border-radius:var(--r);border:1px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-sec);transition:all .15s;}
+.cal-arrow:hover{background:var(--primary-bg);color:var(--primary);border-color:var(--primary);}
+.cal-month{font-size:17px;font-weight:700;min-width:160px;}
+.cal-today{padding:5px 14px;border-radius:var(--r);border:1px solid var(--border);background:var(--surface);font-size:12px;font-weight:600;color:var(--primary);cursor:pointer;font-family:var(--font);}
+.cal-today:hover{background:var(--primary-bg);}
+/* Client filter chip */
+.client-filter{display:flex;align-items:center;gap:6px;margin-left:auto;}
+.cf-select{padding:5px 10px;border:1px solid var(--border);border-radius:var(--r);font-size:12px;font-family:var(--font);color:var(--text);background:var(--surface);cursor:pointer;outline:none;}
+.cf-select:focus{border-color:var(--primary);}
+
+.cal-grid{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);}
+.cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);background:var(--bg);border-bottom:1px solid var(--border);}
+.cal-wd{padding:10px 6px;text-align:center;font-size:11px;font-weight:700;color:var(--text-sec);text-transform:uppercase;letter-spacing:.5px;}
+.cal-wd.weekend{color:var(--red);}
+.cal-cells{display:grid;grid-template-columns:repeat(7,1fr);}
+.cal-cell{min-height:96px;border-right:1px solid var(--border-light);border-bottom:1px solid var(--border-light);padding:4px 5px;cursor:pointer;transition:background .12s;position:relative;}
+.cal-cell:nth-child(7n){border-right:none;}
+.cal-cell:hover{background:var(--primary-bg);}
+.cal-cell.today{background:#EDF4FF;}
+.cal-cell.today .cal-day{background:var(--primary);color:#fff;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;}
+.cal-cell.other .cal-day{color:var(--text-muted);}
+.cal-cell.other{background:#FAFBFC;}
+.cal-day{font-size:12px;font-weight:600;color:var(--text);width:26px;height:26px;display:flex;align-items:center;justify-content:center;margin-bottom:2px;}
+/* Weather badge */
+.weather-badge{position:absolute;top:4px;right:5px;font-size:9px;color:var(--text-sec);display:flex;align-items:center;gap:2px;background:rgba(255,255,255,.8);padding:1px 4px;border-radius:3px;}
+.weather-badge.rain{color:#3070C0;background:var(--blue-lt);}
+.weather-badge.hot{color:#CC4E20;background:var(--orange-lt);}
+
+.cal-ev{font-size:10px;padding:2px 5px;border-radius:3px;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:3px;transition:opacity .15s;line-height:1.4;}
+.cal-ev:hover{opacity:.75;}
+.cal-ev .broker-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.cal-more{font-size:10px;color:var(--text-muted);padding:1px 5px;cursor:pointer;}
+.cal-more:hover{color:var(--primary);}
+.ev-green{background:var(--green-lt);color:#00854D;}.ev-yellow{background:var(--yellow-lt);color:#9B6600;}
+.ev-red{background:var(--red-lt);color:#B5263E;}.ev-blue{background:var(--blue-lt);color:#3070C0;}
+.ev-purple{background:var(--purple-lt);color:#7F3FB8;}.ev-teal{background:var(--teal-lt);color:#3399CC;}
+.ev-orange{background:var(--orange-lt);color:#CC4E20;}.ev-pink{background:var(--pink-lt);color:#CC0E6E;}
+
+/* ══════ GANTT ══════ */
+.gantt-panel{flex:1;overflow:auto;padding:16px 20px 20px;display:none;}
+.gantt-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:auto;box-shadow:var(--shadow);}
+.gantt-head{display:flex;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:2;background:var(--surface);}
+.g-label-col{width:240px;min-width:240px;padding:10px 14px;font-size:11px;font-weight:700;color:var(--text-sec);border-right:1px solid var(--border);background:var(--bg);}
+.g-days-head{display:flex;flex:1;}
+.g-dh{width:44px;min-width:44px;text-align:center;padding:6px 0;border-right:1px solid var(--border-light);font-size:10px;color:var(--text-sec);}
+.g-dh.today{background:var(--primary-bg);color:var(--primary);font-weight:700;}
+.g-dh.weekend{color:var(--red);background:#FFFBFB;}
+.gantt-row{display:flex;border-bottom:1px solid var(--border-light);transition:background .1s;}
+.gantt-row:hover{background:var(--surface-hover);}
+.g-row-label{width:240px;min-width:240px;padding:8px 14px;font-size:12px;font-weight:500;border-right:1px solid var(--border);display:flex;align-items:center;gap:8px;background:var(--surface);}
+.g-timeline{display:flex;flex:1;position:relative;height:40px;}
+.g-day-cell{width:44px;min-width:44px;border-right:1px solid var(--border-light);}
+.g-day-cell.today{background:rgba(0,115,234,.03);}
+.g-day-cell.weekend{background:#FFFBFB;}
+.g-bar{position:absolute;top:8px;height:24px;border-radius:5px;display:flex;align-items:center;padding:0 8px;font-size:10px;font-weight:600;color:#fff;cursor:pointer;z-index:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .15s;}
+.g-bar:hover{opacity:.8;}
+
+/* ══════ RIGHT PANEL ══════ */
+.right-panel{width:270px;background:var(--surface);border-left:1px solid var(--border);overflow-y:auto;flex-shrink:0;display:flex;flex-direction:column;}
+.rp-section{padding:14px 16px;border-bottom:1px solid var(--border-light);}
+.rp-title{font-size:10px;font-weight:700;color:var(--text-sec);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;}
+.rp-title .rp-badge{background:var(--primary-light);color:var(--primary);font-size:9px;padding:1px 6px;border-radius:8px;font-weight:700;}
+.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.stat-card{background:var(--bg);border:1px solid var(--border-light);border-radius:var(--r);padding:10px;text-align:center;}
+.stat-val{font-size:20px;font-weight:700;line-height:1.2;}
+.stat-lbl{font-size:10px;color:var(--text-sec);margin-top:2px;}
+.progress{width:100%;height:6px;background:var(--bg);border-radius:3px;overflow:hidden;margin-top:10px;}
+.progress-fill{height:100%;border-radius:3px;}
+.progress-info{display:flex;justify-content:space-between;margin-top:4px;font-size:11px;color:var(--text-sec);}
+
+/* Workload bars (Yönetici) */
+.workload-section{display:none;}
+.wl-item{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.wl-avatar{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fff;flex-shrink:0;}
+.wl-info{flex:1;min-width:0;}
+.wl-name{font-size:11px;font-weight:600;color:var(--text);display:flex;justify-content:space-between;}
+.wl-name span{font-weight:500;color:var(--text-muted);font-size:10px;}
+.wl-bar{height:8px;background:var(--bg);border-radius:4px;overflow:hidden;margin-top:3px;}
+.wl-bar-fill{height:100%;border-radius:4px;transition:width .4s ease;}
+.wl-bar-fill.light{background:var(--green);}
+.wl-bar-fill.medium{background:var(--yellow);}
+.wl-bar-fill.heavy{background:var(--red);}
+
+/* Upcoming */
+.up-item{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border-light);align-items:flex-start;}
+.up-item:last-child{border-bottom:none;}
+.up-time{min-width:36px;text-align:right;}
+.up-time-v{font-size:11px;font-weight:700;color:var(--primary);}
+.up-time-d{font-size:9px;color:var(--text-muted);}
+.up-line{width:3px;align-self:stretch;border-radius:2px;flex-shrink:0;}
+.up-info{flex:1;min-width:0;}
+.up-name{font-size:12px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.up-sub{font-size:11px;color:var(--text-sec);}
+.up-weather{font-size:10px;margin-top:2px;display:flex;align-items:center;gap:3px;}
+
+/* Reminders */
+.rem-item{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px solid var(--border-light);}
+.rem-item:last-child{border-bottom:none;}
+.rem-icon{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.rem-icon i{font-size:13px;}
+.rem-txt{font-size:11px;font-weight:500;color:var(--text);line-height:1.4;}
+.rem-sub{font-size:10px;color:var(--text-sec);}
+
+/* ══════ MODAL ══════ */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;z-index:200;opacity:0;pointer-events:none;transition:opacity .2s;backdrop-filter:blur(2px);}
+.modal-bg.open{opacity:1;pointer-events:all;}
+.modal{background:var(--surface);border-radius:12px;width:540px;max-width:95vw;max-height:88vh;overflow-y:auto;box-shadow:0 12px 40px rgba(0,0,0,.15);animation:mIn .2s ease;}
+@keyframes mIn{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.m-head{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border-light);}
+.m-title{font-size:15px;font-weight:700;display:flex;align-items:center;gap:6px;}
+.m-title i{color:var(--primary);}
+.m-close{width:28px;height:28px;border-radius:6px;border:none;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-sec);font-size:16px;}
+.m-close:hover{background:var(--surface-hover);}
+.m-body{padding:16px 20px;}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.f-group{display:flex;flex-direction:column;gap:4px;}
+.f-group.full{grid-column:1/-1;}
+.f-label{font-size:11px;font-weight:600;color:var(--text-sec);}
+.f-input,.f-select,.f-textarea{padding:8px 10px;border:1px solid var(--border);border-radius:var(--r);font-size:13px;color:var(--text);background:var(--surface);outline:none;font-family:var(--font);transition:border-color .15s;}
+.f-input:focus,.f-select:focus,.f-textarea:focus{border-color:var(--primary);box-shadow:0 0 0 2px rgba(0,115,234,.08);}
+.f-textarea{min-height:56px;resize:vertical;}
+.type-grid{display:flex;flex-wrap:wrap;gap:5px;}
+.t-chip{display:flex;align-items:center;gap:4px;padding:5px 10px;border:1px solid var(--border);border-radius:20px;cursor:pointer;transition:all .15s;font-size:11px;font-weight:600;color:var(--text-sec);}
+.t-chip.sel{background:var(--primary-light);border-color:var(--primary);color:var(--primary);}
+.t-chip:hover{border-color:var(--primary);}
+.t-chip i{font-size:14px;}
+.m-foot{padding:12px 20px;border-top:1px solid var(--border-light);display:flex;justify-content:flex-end;gap:8px;}
+.btn-c{padding:8px 16px;border-radius:var(--r);border:1px solid var(--border);background:none;font-size:12px;font-weight:500;color:var(--text-sec);cursor:pointer;font-family:var(--font);}
+.btn-c:hover{background:var(--surface-hover);}
+.btn-s{padding:8px 20px;border-radius:var(--r);border:none;background:var(--primary);font-size:12px;font-weight:700;color:#fff;cursor:pointer;font-family:var(--font);display:flex;align-items:center;gap:4px;}
+.btn-s:hover{background:var(--primary-hover);}
+
+/* ══════ DETAIL PANEL ══════ */
+.det-bg{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:150;opacity:0;pointer-events:none;transition:opacity .2s;}
+.det-bg.open{opacity:1;pointer-events:all;}
+.det-panel{position:fixed;right:0;top:0;bottom:0;width:420px;max-width:88vw;background:var(--surface);z-index:151;transform:translateX(100%);transition:transform .25s ease;overflow-y:auto;box-shadow:-6px 0 24px rgba(0,0,0,.1);}
+.det-panel.open{transform:translateX(0);}
+.det-head{padding:14px 18px;border-bottom:1px solid var(--border-light);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--surface);z-index:2;}
+.det-title{font-size:16px;font-weight:700;flex:1;margin-right:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.det-body{padding:18px;}
+.det-row{display:flex;align-items:center;padding:9px 0;border-bottom:1px solid var(--border-light);gap:10px;}
+.det-lbl{font-size:11px;font-weight:600;color:var(--text-sec);min-width:90px;display:flex;align-items:center;gap:5px;}
+.det-lbl i{font-size:15px;color:var(--text-muted);}
+.det-val{font-size:13px;color:var(--text);flex:1;}
+.det-actions{display:flex;gap:8px;margin-top:14px;}
+.det-btn{flex:1;padding:8px;border-radius:var(--r);border:1px solid var(--border);font-size:11px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;background:var(--surface);color:var(--text-sec);font-family:var(--font);transition:all .15s;}
+.det-btn:hover{background:var(--primary-bg);color:var(--primary);border-color:var(--primary);}
+.det-btn.danger:hover{background:var(--red-lt);color:var(--red);border-color:var(--red);}
+.pill{display:inline-flex;align-items:center;padding:3px 10px;border-radius:4px;font-size:11px;font-weight:700;color:#fff;}
+.pill-working{background:var(--yellow);}.pill-done{background:var(--green);}.pill-stuck{background:var(--red);}
+.pill-pending{background:var(--blue);}.pill-review{background:var(--purple);}
+
+/* Checklist inside detail */
+.checklist{margin-top:4px;}
+.checklist-title{font-size:11px;font-weight:700;color:var(--text-sec);margin-bottom:6px;display:flex;align-items:center;gap:5px;}
+.checklist-title i{font-size:14px;color:var(--primary);}
+.checklist-progress{display:flex;align-items:center;gap:6px;margin-bottom:8px;}
+.cl-prog-bar{flex:1;height:4px;background:var(--bg);border-radius:2px;overflow:hidden;}
+.cl-prog-fill{height:100%;background:var(--green);border-radius:2px;transition:width .3s;}
+.cl-prog-text{font-size:10px;color:var(--text-muted);font-weight:600;white-space:nowrap;}
+.cl-item{display:flex;align-items:center;gap:8px;padding:5px 0;cursor:pointer;transition:background .1s;border-radius:var(--rs);}
+.cl-item:hover{background:var(--surface-hover);}
+.cl-item input[type="checkbox"]{width:15px;height:15px;accent-color:var(--primary);cursor:pointer;flex-shrink:0;}
+.cl-item label{font-size:12px;color:var(--text);cursor:pointer;flex:1;}
+.cl-item.done label{text-decoration:line-through;color:var(--text-muted);}
+
+/* Weather in detail */
+.det-weather{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--bg);border-radius:var(--r);margin-top:4px;}
+.det-weather-icon{font-size:24px;}
+.det-weather-info{flex:1;}
+.det-weather-temp{font-size:16px;font-weight:700;}
+.det-weather-desc{font-size:11px;color:var(--text-sec);}
+.det-weather-tip{font-size:10px;color:var(--text-muted);margin-top:2px;}
+
+/* ══════ RESPONSIVE ══════ */
+@media(max-width:1100px){.right-panel{display:none;}}
+@media(max-width:800px){.sidebar{width:0;overflow:hidden;}}
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- ══════ LEFT SIDEBAR ══════ -->
+  <div class="sidebar">
+    <div class="sb-logo">
+      <div class="sb-logo-icon">BY</div>
+      <div class="sb-logo-text">BY Invest<span>Gayrimenkul Yönetim</span></div>
+    </div>
+    <div class="sb-section" style="padding-bottom:12px;">
+      <div class="sb-label">Görünüm</div>
+      <div class="role-switcher">
+        <button class="role-btn active" id="role-broker" onclick="setRole('broker')"><i class="ti ti-user" style="font-size:13px;margin-right:3px"></i>Broker</button>
+        <button class="role-btn" id="role-yonetici" onclick="setRole('yonetici')"><i class="ti ti-users" style="font-size:13px;margin-right:3px"></i>Yönetici</button>
+      </div>
+    </div>
+    <div class="sb-divider"></div>
+    <div class="sb-section">
+      <div class="sb-label">Modüller</div>
+      <div class="sb-item active"><i class="ti ti-calendar-event"></i>Takvim<span class="badge">3</span></div>
+      <div class="sb-item"><i class="ti ti-home"></i>Portföy</div>
+      <div class="sb-item"><i class="ti ti-address-book"></i>Müşteriler</div>
+      <div class="sb-item"><i class="ti ti-file-text"></i>Sözleşmeler</div>
+      <div class="sb-item"><i class="ti ti-chart-pie"></i>Raporlar</div>
+    </div>
+    <div class="sb-divider"></div>
+    <div class="sb-section" id="broker-list-section" style="display:none;">
+      <div class="sb-label">Brokerlar</div>
+      <div class="broker-list" id="broker-list"></div>
+    </div>
+    <div class="sb-spacer"></div>
+    <div class="sb-user">
+      <div class="sb-user-avatar" id="user-avatar">UG</div>
+      <div class="sb-user-info" id="user-info">Umut Güler<span id="user-role-label">Broker</span></div>
+    </div>
+  </div>
+
+  <!-- ══════ MAIN ══════ -->
+  <div class="main">
+    <div class="header">
+      <div class="header-left">
+        <div>
+          <div class="header-title" id="header-title">📅 Takvimim</div>
+          <div class="header-subtitle" id="header-subtitle">Kendi randevu ve görevleriniz</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="view-toggle" id="view-toggle" style="display:none;">
+          <button class="v-btn active" id="vb-cal" onclick="setView('cal')"><i class="ti ti-calendar"></i>Takvim</button>
+          <button class="v-btn" id="vb-gantt" onclick="setView('gantt')"><i class="ti ti-chart-bar"></i>Gantt</button>
+        </div>
+        <button class="h-btn" onclick="openModal('Yer Gösterimi')"><i class="ti ti-building-estate"></i>Gösterim</button>
+        <button class="h-btn" onclick="openModal('Telefon')"><i class="ti ti-phone"></i>Telefon</button>
+        <button class="h-btn primary" onclick="openModal('')"><i class="ti ti-plus"></i>Yeni Etkinlik</button>
+      </div>
+    </div>
+
+    <!-- CLIENT TIMELINE (hidden by default) -->
+    <div class="client-timeline-bar" id="client-timeline-bar"></div>
+
+    <div class="content-area">
+      <!-- CALENDAR -->
+      <div class="calendar-panel" id="cal-panel">
+        <div class="cal-header">
+          <div class="cal-nav">
+            <button class="cal-arrow" onclick="changeMonth(-1)"><i class="ti ti-chevron-left"></i></button>
+            <span class="cal-month" id="cal-month-title">Haziran 2026</span>
+            <button class="cal-arrow" onclick="changeMonth(1)"><i class="ti ti-chevron-right"></i></button>
+            <button class="cal-today" onclick="goToday()">Bugün</button>
+          </div>
+          <!-- Client filter -->
+          <div class="client-filter">
+            <i class="ti ti-user-search" style="font-size:16px;color:var(--text-muted)"></i>
+            <select class="cf-select" id="client-select" onchange="selectClient(this.value)">
+              <option value="">Tüm Müşteriler</option>
+            </select>
+          </div>
+        </div>
+        <div class="cal-grid">
+          <div class="cal-weekdays">
+            <div class="cal-wd">Pzt</div><div class="cal-wd">Sal</div><div class="cal-wd">Çar</div>
+            <div class="cal-wd">Per</div><div class="cal-wd">Cum</div>
+            <div class="cal-wd weekend">Cmt</div><div class="cal-wd weekend">Paz</div>
+          </div>
+          <div class="cal-cells" id="cal-cells"></div>
+        </div>
+      </div>
+
+      <!-- GANTT -->
+      <div class="gantt-panel" id="gantt-panel">
+        <div class="gantt-box" id="gantt-box"></div>
+      </div>
+
+      <!-- RIGHT PANEL -->
+      <div class="right-panel">
+        <div class="rp-section">
+          <div class="rp-title" id="rp-stats-title">Bugün Özeti</div>
+          <div class="stat-row">
+            <div class="stat-card"><div class="stat-val" style="color:var(--primary)" id="st-total">5</div><div class="stat-lbl">Bugün</div></div>
+            <div class="stat-card"><div class="stat-val" style="color:var(--green)" id="st-done">2</div><div class="stat-lbl">Tamamlanan</div></div>
+            <div class="stat-card"><div class="stat-val" style="color:var(--yellow)" id="st-active">3</div><div class="stat-lbl">Devam Eden</div></div>
+            <div class="stat-card"><div class="stat-val" style="color:var(--red)" id="st-overdue">2</div><div class="stat-lbl">Geciken</div></div>
+          </div>
+          <div class="progress"><div class="progress-fill" style="width:40%;background:linear-gradient(90deg,var(--green),var(--teal))" id="progress-bar"></div></div>
+          <div class="progress-info"><span>Günlük İlerleme</span><span style="font-weight:700;color:var(--primary)" id="progress-pct">%40</span></div>
+        </div>
+
+        <!-- WORKLOAD (Yönetici only) -->
+        <div class="rp-section workload-section" id="workload-section">
+          <div class="rp-title">İş Yükü Analizi <span class="rp-badge">Bu Hafta</span></div>
+          <div id="workload-bars"></div>
+        </div>
+
+        <div class="rp-section">
+          <div class="rp-title">Yaklaşan Randevular <span class="rp-badge">4</span></div>
+          <div class="up-item">
+            <div class="up-time"><div class="up-time-v">10:30</div><div class="up-time-d">Bugün</div></div>
+            <div class="up-line" style="background:var(--blue)"></div>
+            <div class="up-info">
+              <div class="up-name">Yer Gösterimi – Çankaya</div>
+              <div class="up-sub">M. Şahin · 2+1 Daire</div>
+              <div class="up-weather" style="color:var(--orange)">☀️ 34° · Sıcak, güneşli</div>
+            </div>
+          </div>
+          <div class="up-item">
+            <div class="up-time"><div class="up-time-v">15:30</div><div class="up-time-d">Bugün</div></div>
+            <div class="up-line" style="background:var(--purple)"></div>
+            <div class="up-info"><div class="up-name">Sözleşme İmzalama</div><div class="up-sub">D. Kaya · Noterlik</div></div>
+          </div>
+          <div class="up-item">
+            <div class="up-time"><div class="up-time-v">10:00</div><div class="up-time-d">Yarın</div></div>
+            <div class="up-line" style="background:var(--yellow)"></div>
+            <div class="up-info"><div class="up-name">Müşteri Toplantısı</div><div class="up-sub">F. Öztürk · Balgat Ofis</div></div>
+          </div>
+          <div class="up-item">
+            <div class="up-time"><div class="up-time-v">14:00</div><div class="up-time-d">30 Haz</div></div>
+            <div class="up-line" style="background:var(--red)"></div>
+            <div class="up-info">
+              <div class="up-name">Tapu İşlemi – Etimesgut</div>
+              <div class="up-sub">H. Çelik · 4+1</div>
+              <div class="up-weather" style="color:#3070C0">🌧️ 22° · Yağmurlu, kapalı</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rp-section">
+          <div class="rp-title">Hatırlatmalar <span class="rp-badge" style="background:var(--red-lt);color:var(--red)">5</span></div>
+          <div class="rem-item">
+            <div class="rem-icon" style="background:var(--red-lt)"><i class="ti ti-alert-triangle" style="color:var(--red)"></i></div>
+            <div><div class="rem-txt">Eksik evrak talebi</div><div class="rem-sub">C. Yurt – 3 gün gecikti</div></div>
+          </div>
+          <div class="rem-item">
+            <div class="rem-icon" style="background:var(--yellow-lt)"><i class="ti ti-clock" style="color:var(--yellow)"></i></div>
+            <div><div class="rem-txt">Müşteri geri dönüş bekliyor</div><div class="rem-sub">B. Demirci – 1 gün geçti</div></div>
+          </div>
+          <div class="rem-item">
+            <div class="rem-icon" style="background:var(--purple-lt)"><i class="ti ti-file-description" style="color:var(--purple)"></i></div>
+            <div><div class="rem-txt">Sözleşme süresi doluyor</div><div class="rem-sub">Portföy #38 – 3 gün kaldı</div></div>
+          </div>
+          <div class="rem-item">
+            <div class="rem-icon" style="background:var(--green-lt)"><i class="ti ti-camera" style="color:var(--green)"></i></div>
+            <div><div class="rem-txt">Portföy ilanı süresi doluyor</div><div class="rem-sub">Keçiören 3+1 – 5 gün kaldı</div></div>
+          </div>
+          <div class="rem-item">
+            <div class="rem-icon" style="background:var(--orange-lt)"><i class="ti ti-map-pin" style="color:var(--orange)"></i></div>
+            <div><div class="rem-txt">Tapu randevusu yaklaşıyor</div><div class="rem-sub">H. Çelik – 30 Haz 14:00</div></div>
+          </div>
+        </div>
+
+        <div class="rp-section" style="border-bottom:none;">
+          <div class="rp-title">Etkinlik Türleri</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="cal-ev ev-blue" style="font-size:10px;cursor:default;">🏠 Gösterim</span>
+            <span class="cal-ev ev-green" style="font-size:10px;cursor:default;">📞 Telefon</span>
+            <span class="cal-ev ev-yellow" style="font-size:10px;cursor:default;">🤝 Toplantı</span>
+            <span class="cal-ev ev-red" style="font-size:10px;cursor:default;">📍 Tapu</span>
+            <span class="cal-ev ev-purple" style="font-size:10px;cursor:default;">📄 Sözleşme</span>
+            <span class="cal-ev ev-teal" style="font-size:10px;cursor:default;">📸 Fotoğraf</span>
+            <span class="cal-ev ev-orange" style="font-size:10px;cursor:default;">📤 Teklif</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal-bg" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="m-head">
+      <span class="m-title" id="m-title"><i class="ti ti-plus"></i>Yeni Etkinlik</span>
+      <button class="m-close" onclick="closeModal()"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="m-body">
+      <div class="f-grid">
+        <div class="f-group full"><label class="f-label">Başlık</label><input class="f-input" id="f-title" placeholder="Etkinlik başlığı..."></div>
+        <div class="f-group full">
+          <label class="f-label">Tür</label>
+          <div class="type-grid">
+            <div class="t-chip sel" onclick="selType(this)"><i class="ti ti-phone"></i>Telefon</div>
+            <div class="t-chip" onclick="selType(this)"><i class="ti ti-building-estate"></i>Gösterim</div>
+            <div class="t-chip" onclick="selType(this)"><i class="ti ti-users"></i>Toplantı</div>
+            <div class="t-chip" onclick="selType(this)"><i class="ti ti-home-check"></i>Tapu</div>
+            <div class="t-chip" onclick="selType(this)"><i class="ti ti-file-certificate"></i>Sözleşme</div>
+            <div class="t-chip" onclick="selType(this)"><i class="ti ti-camera"></i>Fotoğraf</div>
+            <div class="t-chip" onclick="selType(this)"><i class="ti ti-send"></i>Teklif</div>
+          </div>
+        </div>
+        <div class="f-group"><label class="f-label">Müşteri</label><select class="f-select"><option>Müşteri seçin</option><option>Ahmet Yılmaz</option><option>Merve Şahin</option><option>Kemal Arslan</option><option>Deniz Kaya</option><option>Fatih Öztürk</option><option>Hakan Çelik</option></select></div>
+        <div class="f-group"><label class="f-label">Portföy</label><select class="f-select"><option>Portföy seçin</option><option>Çankaya 2+1 #38</option><option>Keçiören 3+1 #42</option><option>Etimesgut 4+1 #51</option><option>Balgat Dükkan #17</option></select></div>
+        <div class="f-group"><label class="f-label">Tarih</label><input class="f-input" type="date" value="2026-06-28"></div>
+        <div class="f-group"><label class="f-label">Saat</label><input class="f-input" type="time" value="09:00"></div>
+        <div class="f-group" id="f-broker-group" style="display:none;"><label class="f-label">Broker</label><select class="f-select" id="f-broker"></select></div>
+        <div class="f-group"><label class="f-label">Hatırlatma</label><select class="f-select"><option>Hatırlatma yok</option><option>15 dk önce</option><option>30 dk önce</option><option>1 saat önce</option><option>1 gün önce</option></select></div>
+        <div class="f-group full"><label class="f-label">Not</label><textarea class="f-textarea" placeholder="Etkinlik detayları..."></textarea></div>
+      </div>
+    </div>
+    <div class="m-foot">
+      <button class="btn-c" onclick="closeModal()">İptal</button>
+      <button class="btn-s" onclick="closeModal()"><i class="ti ti-check"></i>Kaydet</button>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL PANEL -->
+<div class="det-bg" id="det-bg" onclick="closeDet()"></div>
+<div class="det-panel" id="det-panel">
+  <div class="det-head">
+    <div class="det-title" id="det-title">Etkinlik Detayı</div>
+    <button class="m-close" onclick="closeDet()"><i class="ti ti-x"></i></button>
+  </div>
+  <div class="det-body" id="det-body"></div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════
+const BROKERS=[
+  {id:'UG',name:'Umut Güler',color:'#0073EA,#579BFC'},
+  {id:'MS',name:'Merve Şahin',color:'#A25DDC,#FF158A'},
+  {id:'KA',name:'Kemal Arslan',color:'#FF642E,#FDAB3D'},
+  {id:'SA',name:'Selin Ay',color:'#66CCFF,#579BFC'},
+  {id:'MD',name:'Murat Demir',color:'#E2445C,#FF642E'},
+];
+
+// Checklist templates per event type
+const CHECKLISTS={
+  'Gösterim':['Anahtar al','Evrakları götür','Fotoğraflar hazır','Broşür yazdır','Müşteriye konum gönder','Müşteriyi ara/teyit'],
+  'Tapu':['DASK poliçesi','Belediye rayiç bedeli','Tapu fotokopisi','Kimlik fotokopileri','Değerleme raporu','Vekaletname (varsa)'],
+  'Sözleşme':['Sözleşme taslağı hazırla','Hukuk onayı al','Müşteriye gönder','İmza randevusu belirle'],
+  'Toplantı':['Gündem hazırla','Sunum materyalleri','Toplantı odası ayarla'],
+  'Fotoğraf':['Kamera/ekipman kontrol','Evin temizliğini teyit','Çekim planı hazırla'],
+  'Teklif':['Fiyat analizi yap','Karşılaştırma raporu','Teklif mektubu hazırla'],
+  'Telefon':['Müşteri dosyasını incele','Konuşma notlarını hazırla'],
+};
+
+// Weather data (simulated)
+const WEATHER={
+  26:{icon:'☀️',temp:'34°',desc:'Güneşli, sıcak',tip:'Sıcak hava! Su bulundurun.',cls:'hot'},
+  27:{icon:'⛅',temp:'28°',desc:'Parçalı bulutlu',cls:''},
+  28:{icon:'☀️',temp:'32°',desc:'Açık, güneşli',tip:'Güneş kremi önerilir.',cls:'hot'},
+  29:{icon:'🌧️',temp:'22°',desc:'Yağmurlu, kapalı',tip:'Şemsiye alın! Dış gösterim zor olabilir.',cls:'rain'},
+  30:{icon:'🌧️',temp:'20°',desc:'Sağanak yağış',tip:'Dış mekan etkinliklerini erteleyin.',cls:'rain'},
+};
+
+// Client journey data
+const CLIENT_JOURNEY={
+  'Ahmet Yılmaz':{
+    steps:[
+      {label:'İlk Arama',date:'3 Haz',status:'done',icon:'📞'},
+      {label:'Yer Gösterimi',date:'5 Haz',status:'done',icon:'🏠'},
+      {label:'2. Gösterim',date:'15 Haz',status:'done',icon:'🏠'},
+      {label:'Teklif',date:'22 Haz',status:'done',icon:'📤'},
+      {label:'Pazarlık',date:'26 Haz',status:'current',icon:'🤝'},
+      {label:'Tapu',date:'—',status:'future',icon:'📍'},
+    ]
+  },
+  'Merve Şahin':{
+    steps:[
+      {label:'İlk Arama',date:'8 Haz',status:'done',icon:'📞'},
+      {label:'Yer Gösterimi',date:'26 Haz',status:'current',icon:'🏠'},
+      {label:'Teklif',date:'—',status:'future',icon:'📤'},
+      {label:'Sözleşme',date:'—',status:'future',icon:'📄'},
+      {label:'Tapu',date:'—',status:'future',icon:'📍'},
+    ]
+  },
+  'Deniz Kaya':{
+    steps:[
+      {label:'İlk Arama',date:'1 Haz',status:'done',icon:'📞'},
+      {label:'Gösterim',date:'5 Haz',status:'done',icon:'🏠'},
+      {label:'Teklif',date:'12 Haz',status:'done',icon:'📤'},
+      {label:'Sözleşme',date:'26 Haz',status:'current',icon:'📄'},
+      {label:'Tapu',date:'—',status:'future',icon:'📍'},
+    ]
+  },
+  'Kemal Arslan':{
+    steps:[
+      {label:'İlk Arama',date:'10 Haz',status:'done',icon:'📞'},
+      {label:'Teklif',date:'24 Haz',status:'current',icon:'📤'},
+      {label:'Pazarlık',date:'—',status:'future',icon:'🤝'},
+      {label:'Sözleşme',date:'—',status:'future',icon:'📄'},
+      {label:'Tapu',date:'—',status:'future',icon:'📍'},
+    ]
+  },
+  'Fatih Öztürk':{
+    steps:[
+      {label:'Toplantı',date:'3 Haz',status:'done',icon:'🤝'},
+      {label:'Gösterim',date:'28 Haz',status:'current',icon:'🏠'},
+      {label:'Teklif',date:'—',status:'future',icon:'📤'},
+      {label:'Sözleşme',date:'—',status:'future',icon:'📄'},
+    ]
+  },
+  'Hakan Çelik':{
+    steps:[
+      {label:'Gösterim',date:'8 Haz',status:'done',icon:'🏠'},
+      {label:'Teklif',date:'15 Haz',status:'done',icon:'📤'},
+      {label:'Sözleşme',date:'22 Haz',status:'done',icon:'📄'},
+      {label:'Tapu',date:'30 Haz',status:'current',icon:'📍'},
+    ]
+  },
+};
+
+const EVENTS={
+  3:[{t:'📞 A. Yılmaz Takip',c:'ev-green',broker:'UG',client:'Ahmet Yılmaz',type:'Telefon',status:'Tamamlandı',time:'09:00'},
+     {t:'🤝 Balgat Toplantı',c:'ev-yellow',broker:'MS',client:'Fatih Öztürk',type:'Toplantı',status:'Tamamlandı',time:'14:00'}],
+  5:[{t:'🏠 Çankaya Gösterimi',c:'ev-blue',broker:'UG',client:'Merve Şahin',type:'Gösterim',status:'Tamamlandı',time:'11:00'}],
+  8:[{t:'📄 Sözleşme – D. Kaya',c:'ev-purple',broker:'KA',client:'Deniz Kaya',type:'Sözleşme',status:'Tamamlandı',time:'10:00'}],
+  10:[{t:'📞 K. Arslan',c:'ev-green',broker:'UG',client:'Kemal Arslan',type:'Telefon',status:'Tamamlandı',time:'11:00'}],
+  12:[{t:'🤝 Ofis Toplantısı',c:'ev-yellow',broker:'SA',client:'—',type:'Toplantı',status:'Tamamlandı',time:'09:30'}],
+  15:[{t:'📍 Tapu – H. Çelik',c:'ev-red',broker:'MD',client:'Hakan Çelik',type:'Tapu',status:'Tamamlandı',time:'10:00'},
+      {t:'🏠 Etimesgut Göst.',c:'ev-blue',broker:'UG',client:'Kemal Arslan',type:'Gösterim',status:'Tamamlandı',time:'14:30'}],
+  18:[{t:'📸 Keçiören Fotoğraf',c:'ev-teal',broker:'SA',client:'—',type:'Fotoğraf',status:'Tamamlandı',time:'10:00'}],
+  22:[{t:'🤝 Müşteri Toplantısı',c:'ev-yellow',broker:'UG',client:'Fatih Öztürk',type:'Toplantı',status:'Tamamlandı',time:'11:00'}],
+  24:[{t:'📄 Sözleşme İmza',c:'ev-purple',broker:'KA',client:'Deniz Kaya',type:'Sözleşme',status:'Tamamlandı',time:'15:00'},
+      {t:'📞 Geri Dönüş',c:'ev-green',broker:'MD',client:'Burak Demirci',type:'Telefon',status:'Gecikti',time:'10:00'}],
+  26:[{t:'📍 Tapu Teyidi',c:'ev-red',broker:'UG',client:'Ahmet Yılmaz',type:'Tapu',status:'Devam Ediyor',time:'09:00'},
+      {t:'🏠 Çankaya Göst.',c:'ev-blue',broker:'MS',client:'Merve Şahin',type:'Gösterim',status:'Devam Ediyor',time:'10:30'},
+      {t:'📄 Sözleşme İmza',c:'ev-purple',broker:'KA',client:'Deniz Kaya',type:'Sözleşme',status:'Bekliyor',time:'15:30'}],
+  28:[{t:'🤝 F. Öztürk',c:'ev-yellow',broker:'UG',client:'Fatih Öztürk',type:'Toplantı',status:'Bekliyor',time:'10:00'},
+      {t:'📍 Etimesgut Tapu',c:'ev-red',broker:'MD',client:'Hakan Çelik',type:'Tapu',status:'Bekliyor',time:'14:00'}],
+  30:[{t:'📤 Teklif Gönderimi',c:'ev-orange',broker:'SA',client:'Kemal Arslan',type:'Teklif',status:'Bekliyor',time:'11:00'},
+      {t:'📸 Portföy Foto',c:'ev-teal',broker:'UG',client:'—',type:'Fotoğraf',status:'Bekliyor',time:'15:00'}],
+};
+
+const MONTHS=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+let calY=2026,calM=5;
+const TODAY_D=28;
+let currentRole='broker',currentBroker='UG',selectedBrokers=BROKERS.map(b=>b.id),currentView='cal';
+let selectedClient='';
+
+// ═══════════════════════════════════════════════
+// ROLE
+// ═══════════════════════════════════════════════
+function setRole(role){
+  currentRole=role;
+  document.getElementById('role-broker').classList.toggle('active',role==='broker');
+  document.getElementById('role-yonetici').classList.toggle('active',role==='yonetici');
+  document.getElementById('broker-list-section').style.display=role==='yonetici'?'block':'none';
+  document.getElementById('view-toggle').style.display=role==='yonetici'?'flex':'none';
+  document.getElementById('f-broker-group').style.display=role==='yonetici'?'block':'none';
+  document.getElementById('workload-section').style.display=role==='yonetici'?'block':'none';
+  if(role==='broker'){
+    document.getElementById('header-title').textContent='📅 Takvimim';
+    document.getElementById('header-subtitle').textContent='Kendi randevu ve görevleriniz';
+    document.getElementById('user-role-label').textContent='Broker';
+    setView('cal');
+  }else{
+    document.getElementById('header-title').textContent='📊 Genel Takvim';
+    document.getElementById('header-subtitle').textContent='Tüm broker etkinliklerini görüntüleme';
+    document.getElementById('user-role-label').textContent='Yönetici';
+    renderWorkload();
+  }
+  renderBrokerList();renderCalendar();updateStats();
+  if(currentView==='gantt')renderGantt();
+}
+
+function setView(v){
+  currentView=v;
+  document.getElementById('cal-panel').style.display=v==='cal'?'block':'none';
+  document.getElementById('gantt-panel').style.display=v==='gantt'?'block':'none';
+  document.getElementById('vb-cal').classList.toggle('active',v==='cal');
+  document.getElementById('vb-gantt').classList.toggle('active',v==='gantt');
+  if(v==='gantt')renderGantt();
+}
+
+// ═══════════════════════════════════════════════
+// BROKER LIST
+// ═══════════════════════════════════════════════
+function renderBrokerList(){
+  document.getElementById('broker-list').innerHTML=BROKERS.map(b=>{
+    const ch=selectedBrokers.includes(b.id);
+    return`<div class="broker-item ${ch?'checked':''}" onclick="toggleBroker('${b.id}')">
+      <div class="b-avatar" style="background:linear-gradient(135deg,${b.color})">${b.id}</div>
+      <span>${b.name}</span>
+      <div class="b-check">${ch?'<i class="ti ti-check"></i>':''}</div></div>`;
+  }).join('');
+  const sel=document.getElementById('f-broker');
+  sel.innerHTML='<option>Broker seçin</option>'+BROKERS.map(b=>`<option value="${b.id}">${b.name}</option>`).join('');
+}
+
+function toggleBroker(id){
+  const i=selectedBrokers.indexOf(id);
+  if(i===-1)selectedBrokers.push(id);
+  else if(selectedBrokers.length>1)selectedBrokers.splice(i,1);
+  renderBrokerList();renderCalendar();updateStats();renderWorkload();
+  if(currentView==='gantt')renderGantt();
+}
+
+// ═══════════════════════════════════════════════
+// FILTER
+// ═══════════════════════════════════════════════
+function getFiltered(day){
+  let evs=EVENTS[day]||[];
+  if(currentRole==='broker')evs=evs.filter(e=>e.broker===currentBroker);
+  else evs=evs.filter(e=>selectedBrokers.includes(e.broker));
+  if(selectedClient)evs=evs.filter(e=>e.client===selectedClient);
+  return evs;
+}
+
+// ═══════════════════════════════════════════════
+// CLIENT SELECT + TIMELINE
+// ═══════════════════════════════════════════════
+function buildClientSelect(){
+  const clients=new Set();
+  Object.values(EVENTS).forEach(dayEvs=>dayEvs.forEach(e=>{if(e.client&&e.client!=='—')clients.add(e.client)}));
+  const sel=document.getElementById('client-select');
+  sel.innerHTML='<option value="">Tüm Müşteriler</option>'+[...clients].sort().map(c=>`<option value="${c}">${c}</option>`).join('');
+}
+
+function selectClient(name){
+  selectedClient=name;
+  const bar=document.getElementById('client-timeline-bar');
+  if(name && CLIENT_JOURNEY[name]){
+    const j=CLIENT_JOURNEY[name];
+    let html=`<div class="ct-header">
+      <div class="ct-client"><div class="ct-avatar">${name.split(' ').map(w=>w[0]).join('')}</div><div class="ct-name">${name}</div>
+      <span style="font-size:11px;color:var(--text-muted);margin-left:4px;">· Müşteri Yolculuğu</span></div>
+      <button class="ct-close" onclick="selectClient('');document.getElementById('client-select').value=''"><i class="ti ti-x"></i></button></div>`;
+    html+='<div class="ct-steps">';
+    j.steps.forEach((s,i)=>{
+      if(i>0)html+=`<div class="ct-line ${j.steps[i-1].status==='done'?'done':''}"></div>`;
+      html+=`<div class="ct-step ${s.status}">
+        <div class="ct-step-dot">${s.icon}</div>
+        <div class="ct-step-label">${s.label}</div>
+        <div class="ct-step-date">${s.date}</div></div>`;
+    });
+    html+='</div>';
+    bar.innerHTML=html;
+    bar.style.display='block';
+  }else{
+    bar.style.display='none';
+  }
+  renderCalendar();
+}
+
+// ═══════════════════════════════════════════════
+// CALENDAR
+// ═══════════════════════════════════════════════
+function renderCalendar(){
+  const y=calY,m=calM;
+  document.getElementById('cal-month-title').textContent=MONTHS[m]+' '+y;
+  const fd=new Date(y,m,1).getDay(),offset=fd===0?6:fd-1;
+  const dim=new Date(y,m+1,0).getDate(),dip=new Date(y,m,0).getDate();
+  let html='';const total=Math.ceil((offset+dim)/7)*7;
+  for(let i=0;i<total;i++){
+    let day,cls='cal-cell',isOther=false;
+    if(i<offset){day=dip-(offset-1-i);cls+=' other';isOther=true;}
+    else if(i>=offset+dim){day=i-(offset+dim)+1;cls+=' other';isOther=true;}
+    else{day=i-offset+1;}
+    const isToday=!isOther&&y===2026&&m===5&&day===TODAY_D;
+    if(isToday)cls+=' today';
+    const evs=isOther?[]:getFiltered(day);
+    const hasOutdoor=evs.some(e=>e.type==='Gösterim'||e.type==='Fotoğraf');
+    const w=(!isOther&&WEATHER[day])?WEATHER[day]:null;
+    
+    html+=`<div class="${cls}" ondblclick="openModal('')">`;
+    // Weather badge on cells with outdoor events
+    if(w&&hasOutdoor&&!isOther){
+      html+=`<div class="weather-badge ${w.cls}">${w.icon} ${w.temp}</div>`;
+    }
+    html+=`<div class="cal-day">${isOther?'':day}</div>`;
+    const mx=3;
+    evs.slice(0,mx).forEach(e=>{
+      const br=BROKERS.find(b=>b.id===e.broker);
+      const dot=br?br.color.split(',')[0]:'#999';
+      const showDot=currentRole==='yonetici';
+      html+=`<div class="cal-ev ${e.c}" onclick="event.stopPropagation();openDet(${JSON.stringify(e).replace(/"/g,'&quot;')},${day})">`;
+      if(showDot)html+=`<span class="broker-dot" style="background:${dot}"></span>`;
+      html+=`${e.t}</div>`;
+    });
+    if(evs.length>mx)html+=`<div class="cal-more">+${evs.length-mx} daha</div>`;
+    html+='</div>';
+  }
+  document.getElementById('cal-cells').innerHTML=html;
+}
+
+function changeMonth(d){calM+=d;if(calM>11){calM=0;calY++;}if(calM<0){calM=11;calY--;}renderCalendar();}
+function goToday(){calY=2026;calM=5;renderCalendar();}
+
+// ═══════════════════════════════════════════════
+// WORKLOAD ANALYSIS (Yönetici)
+// ═══════════════════════════════════════════════
+function renderWorkload(){
+  const counts={};
+  BROKERS.forEach(b=>{counts[b.id]=0;});
+  // Count events in current month for each broker
+  Object.values(EVENTS).forEach(dayEvs=>{
+    dayEvs.forEach(e=>{if(counts[e.broker]!==undefined)counts[e.broker]++;});
+  });
+  const maxCount=Math.max(...Object.values(counts),1);
+  
+  let html='';
+  BROKERS.forEach(b=>{
+    const c=counts[b.id];
+    const pct=Math.round((c/maxCount)*100);
+    let level='light',levelText='Düşük';
+    if(pct>70){level='heavy';levelText='Yoğun';}
+    else if(pct>40){level='medium';levelText='Normal';}
+    html+=`<div class="wl-item">
+      <div class="wl-avatar" style="background:linear-gradient(135deg,${b.color})">${b.id}</div>
+      <div class="wl-info">
+        <div class="wl-name">${b.name}<span>${c} etkinlik · ${levelText}</span></div>
+        <div class="wl-bar"><div class="wl-bar-fill ${level}" style="width:${pct}%"></div></div>
+      </div></div>`;
+  });
+  document.getElementById('workload-bars').innerHTML=html;
+}
+
+// ═══════════════════════════════════════════════
+// GANTT
+// ═══════════════════════════════════════════════
+function renderGantt(){
+  const startD=22,endD=30,today=TODAY_D;
+  const dayNames=['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'];
+  const typeColors={'Telefon':'var(--green)','Gösterim':'var(--blue)','Toplantı':'var(--yellow)','Tapu':'var(--red)','Sözleşme':'var(--purple)','Fotoğraf':'var(--teal)','Teklif':'var(--orange)'};
+  const tasks=[];
+  for(let d=startD;d<=endD;d++){(EVENTS[d]||[]).forEach(e=>{if(selectedBrokers.includes(e.broker))tasks.push({...e,day:d});});}
+  const grouped={};selectedBrokers.forEach(bid=>{grouped[bid]=[];});
+  tasks.forEach(t=>{if(grouped[t.broker])grouped[t.broker].push(t);});
+
+  let html='<div class="gantt-head"><div class="g-label-col">Broker / Etkinlik</div><div class="g-days-head">';
+  for(let d=startD;d<=endD;d++){
+    const dow=new Date(2026,5,d).getDay();
+    let cls='g-dh';if(d===today)cls+=' today';if(dow===0||dow===6)cls+=' weekend';
+    html+=`<div class="${cls}"><div style="font-weight:600">${d}</div><div style="font-size:9px">${dayNames[dow]}</div></div>`;
+  }
+  html+='</div></div>';
+  
+  selectedBrokers.forEach(bid=>{
+    const br=BROKERS.find(b=>b.id===bid);const bT=grouped[bid]||[];
+    html+=`<div class="gantt-row" style="background:var(--bg)"><div class="g-row-label" style="font-weight:700">
+      <div class="b-avatar" style="background:linear-gradient(135deg,${br.color});width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff">${bid}</div>
+      ${br.name}<span style="margin-left:auto;font-size:10px;color:var(--text-muted)">${bT.length}</span></div>
+      <div class="g-timeline">`;
+    for(let d=startD;d<=endD;d++){const dow=new Date(2026,5,d).getDay();let cls='g-day-cell';if(d===today)cls+=' today';if(dow===0||dow===6)cls+=' weekend';html+=`<div class="${cls}"></div>`;}
+    html+='</div></div>';
+    bT.forEach(task=>{
+      const col=typeColors[task.type]||'var(--blue)';
+      const left=(task.day-startD)*44,width=Math.max(40,44-4);
+      html+=`<div class="gantt-row"><div class="g-row-label" style="padding-left:44px;font-size:12px">
+        <span class="cal-ev ${task.c}" style="font-size:10px;padding:1px 6px;border-radius:3px;cursor:default">${task.type}</span>
+        ${task.client!=='—'?task.client:task.t.replace(/[^\w\sçğıöşüÇĞİÖŞÜ.–·]/g,'').trim()}</div>
+        <div class="g-timeline">`;
+      for(let d=startD;d<=endD;d++){const dow=new Date(2026,5,d).getDay();let cls='g-day-cell';if(d===today)cls+=' today';if(dow===0||dow===6)cls+=' weekend';html+=`<div class="${cls}"></div>`;}
+      html+=`<div class="g-bar" style="left:${left}px;width:${width}px;background:${col}">${task.time||''}</div></div></div>`;
+    });
+  });
+  document.getElementById('gantt-box').innerHTML=html;
+}
+
+// ═══════════════════════════════════════════════
+// STATS
+// ═══════════════════════════════════════════════
+function updateStats(){
+  let all=[];
+  Object.keys(EVENTS).forEach(d=>{getFiltered(+d).forEach(e=>{all.push({...e,day:+d})});});
+  const todayEvs=all.filter(e=>e.day===TODAY_D);
+  const done=all.filter(e=>e.status==='Tamamlandı').length;
+  const active=all.filter(e=>e.status==='Devam Ediyor'||e.status==='Bekliyor').length;
+  const overdue=all.filter(e=>e.status==='Gecikti').length;
+  document.getElementById('st-total').textContent=todayEvs.length;
+  document.getElementById('st-done').textContent=done;
+  document.getElementById('st-active').textContent=active;
+  document.getElementById('st-overdue').textContent=overdue;
+  const total=all.length||1,pct=Math.round((done/total)*100);
+  document.getElementById('progress-bar').style.width=pct+'%';
+  document.getElementById('progress-pct').textContent='%'+pct;
+  document.getElementById('rp-stats-title').textContent=currentRole==='yonetici'?'Genel Özet':'Bugün Özeti';
+}
+
+// ═══════════════════════════════════════════════
+// MODAL
+// ═══════════════════════════════════════════════
+function openModal(type){
+  const t=document.getElementById('m-title');
+  if(type){t.innerHTML=`<i class="ti ti-plus"></i>${type} Ekle`;
+    const tm={'Telefon':0,'Yer Gösterimi':1,'Gösterim':1,'Toplantı':2};
+    if(tm[type]!==undefined){document.querySelectorAll('.t-chip').forEach(c=>c.classList.remove('sel'));document.querySelectorAll('.t-chip')[tm[type]]?.classList.add('sel');}
+  }else{t.innerHTML='<i class="ti ti-plus"></i>Yeni Etkinlik';}
+  document.getElementById('modal-bg').classList.add('open');closeDet();
+  setTimeout(()=>document.getElementById('f-title')?.focus(),150);
+}
+function closeModal(){document.getElementById('modal-bg').classList.remove('open');}
+function selType(el){document.querySelectorAll('.t-chip').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');}
+
+// ═══════════════════════════════════════════════
+// DETAIL PANEL (with checklist + weather)
+// ═══════════════════════════════════════════════
+function openDet(ev,day){
+  document.getElementById('det-title').textContent=ev.t.replace(/[^\w\sçğıöşüÇĞİÖŞÜ.–·:]/g,'').trim();
+  
+  const typeMap={'Tapu':'ev-red','Gösterim':'ev-blue','Toplantı':'ev-yellow','Telefon':'ev-green','Sözleşme':'ev-purple','Fotoğraf':'ev-teal','Teklif':'ev-orange'};
+  const icons={'Tapu':'📍','Gösterim':'🏠','Toplantı':'🤝','Telefon':'📞','Sözleşme':'📄','Fotoğraf':'📸','Teklif':'📤'};
+  const tc=typeMap[ev.type]||'ev-blue';const ic=icons[ev.type]||'📋';
+  const statusMap={'Devam Ediyor':'pill-working','Bekliyor':'pill-pending','Tamamlandı':'pill-done','Gecikti':'pill-stuck'};
+  const sc=statusMap[ev.status]||'pill-pending';
+  const broker=BROKERS.find(b=>b.id===ev.broker);
+  
+  let html='';
+  // Basic info rows
+  html+=`<div class="det-row"><div class="det-lbl"><i class="ti ti-tag"></i>Tür</div><div class="det-val"><span class="cal-ev ${tc}" style="font-size:11px;cursor:default">${ic} ${ev.type}</span></div></div>`;
+  html+=`<div class="det-row"><div class="det-lbl"><i class="ti ti-circle-dot"></i>Durum</div><div class="det-val"><span class="pill ${sc}">${ev.status}</span></div></div>`;
+  html+=`<div class="det-row"><div class="det-lbl"><i class="ti ti-user"></i>Müşteri</div><div class="det-val">${ev.client||'—'}</div></div>`;
+  if(broker){
+    html+=`<div class="det-row"><div class="det-lbl"><i class="ti ti-id-badge-2"></i>Broker</div><div class="det-val"><div style="display:flex;align-items:center;gap:6px">
+      <div style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,${broker.color});display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fff">${ev.broker}</div>
+      ${broker.name}</div></div></div>`;
+  }
+  html+=`<div class="det-row"><div class="det-lbl"><i class="ti ti-calendar"></i>Tarih</div><div class="det-val">${day} Haziran 2026, ${ev.time||''}</div></div>`;
+  
+  // Weather (for outdoor events)
+  const isOutdoor=ev.type==='Gösterim'||ev.type==='Fotoğraf';
+  const w=WEATHER[day];
+  if(isOutdoor&&w){
+    html+=`<div class="det-row"><div class="det-lbl"><i class="ti ti-cloud"></i>Hava</div><div class="det-val">
+      <div class="det-weather">
+        <div class="det-weather-icon">${w.icon}</div>
+        <div class="det-weather-info">
+          <div class="det-weather-temp">${w.temp} · ${w.desc}</div>
+          ${w.tip?`<div class="det-weather-tip">⚠️ ${w.tip}</div>`:''}
+        </div>
+      </div></div></div>`;
+  }
+  
+  // Checklist
+  const clItems=CHECKLISTS[ev.type];
+  if(clItems){
+    const clId='cl-'+Math.random().toString(36).substr(2,5);
+    html+=`<div style="padding:12px 0;border-bottom:1px solid var(--border-light)">
+      <div class="checklist-title"><i class="ti ti-list-check"></i>Hazırlık Listesi</div>
+      <div class="checklist-progress"><div class="cl-prog-bar"><div class="cl-prog-fill" id="${clId}-prog" style="width:0%"></div></div><span class="cl-prog-text" id="${clId}-text">0/${clItems.length}</span></div>
+      <div class="checklist" id="${clId}">`;
+    clItems.forEach((item,idx)=>{
+      html+=`<div class="cl-item" id="${clId}-item-${idx}">
+        <input type="checkbox" id="${clId}-cb-${idx}" onchange="updateChecklist('${clId}',${clItems.length})">
+        <label for="${clId}-cb-${idx}">${item}</label></div>`;
+    });
+    html+=`</div></div>`;
+  }
+  
+  // Client timeline link
+  if(ev.client&&ev.client!=='—'&&CLIENT_JOURNEY[ev.client]){
+    html+=`<div class="det-row"><div class="det-lbl"><i class="ti ti-route"></i>Yolculuk</div><div class="det-val">
+      <span style="color:var(--primary);cursor:pointer;font-size:12px;font-weight:600" onclick="closeDet();document.getElementById('client-select').value='${ev.client}';selectClient('${ev.client}')">
+        ${ev.client} Timeline'ını Göster →</span></div></div>`;
+  }
+  
+  // Actions (broker only)
+  if(currentRole==='broker'){
+    html+=`<div class="det-actions">
+      <button class="det-btn" onclick="closeDet();openModal('')"><i class="ti ti-edit"></i>Düzenle</button>
+      <button class="det-btn"><i class="ti ti-check"></i>Tamamla</button>
+      <button class="det-btn danger"><i class="ti ti-trash"></i>Sil</button></div>`;
+  }
+  
+  document.getElementById('det-body').innerHTML=html;
+  document.getElementById('det-bg').classList.add('open');
+  document.getElementById('det-panel').classList.add('open');
+}
+
+function updateChecklist(clId,total){
+  const checks=document.getElementById(clId).querySelectorAll('input[type="checkbox"]');
+  let done=0;
+  checks.forEach((cb,i)=>{
+    const item=document.getElementById(clId+'-item-'+i);
+    if(cb.checked){done++;item.classList.add('done');}
+    else{item.classList.remove('done');}
+  });
+  const pct=Math.round((done/total)*100);
+  document.getElementById(clId+'-prog').style.width=pct+'%';
+  document.getElementById(clId+'-text').textContent=done+'/'+total;
+  if(done===total){
+    document.getElementById(clId+'-prog').style.background='var(--green)';
+  }else{
+    document.getElementById(clId+'-prog').style.background='var(--primary)';
+  }
+}
+
+function closeDet(){
+  document.getElementById('det-bg').classList.remove('open');
+  document.getElementById('det-panel').classList.remove('open');
+}
+
+// ═══════════════════════════════════════════════
+// KEYBOARD
+// ═══════════════════════════════════════════════
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeDet();}});
+
+// ═══════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════
+buildClientSelect();renderBrokerList();renderCalendar();updateStats();
+</script>
+</body>
+</html>
